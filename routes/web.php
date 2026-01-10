@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\MainController;
 use Illuminate\Support\Facades\Route;
 
 // usuário não autenticado
@@ -21,8 +22,6 @@ Route::middleware('guest')->group(function () {
 
 // usuário autenticado
 Route::middleware('auth')->group(function () {
-    Route::get('/', function () {
-        echo 'Dashboard - Usuário autenticado';
-    })->name('home');
+    Route::get('/home', [MainController::class, 'home'])->name('home');
     Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
 });

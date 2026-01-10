@@ -13,6 +13,11 @@
 
 <body>
 
+    @auth
+        <x-user-bar />
+
+    @endauth
+
     <!-- content -->
     {{ $slot }}
     <!-- end content -->
