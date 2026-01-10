@@ -7,6 +7,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Str;
 
 class AuthController extends Controller
 {
@@ -94,25 +95,34 @@ class AuthController extends Controller
         $request->validate([
             'username' => 'required|min:3|max:255|unique:users,username',
             'email' => 'required|email|unique:users,email',
-            'password' => 'required|min:8|confirmed',
+            'password' => 'required|min:8|max:32|regex:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).+$/',
+            'password_confirmation' => 'required|same:password',
         ],
         [
-            'username.required' => 'O campo usuário é obrigatório.',
-            'username.min' => 'O campo usuário deve ter no mínimo 3 caracteres.',
-            'username.max' => 'O campo usuário não pode exceder 255 caracteres.',
-            'username.unique' => 'O usuário já está em uso.',
-            'email.required' => 'O campo email é obrigatório.',
-            'email.string' => 'O campo email deve ser uma string.',
-            'email.email' => 'O campo email deve ser um endereço de email válido.',
-            'email.max' => 'O campo email não pode exceder 255 caracteres.',
-            'email.unique' => 'O email já está em uso.',
-            'password.required' => 'O campo senha é obrigatório.',
-            'password.string' => 'O campo senha deve ser uma string.',
-            'password.min' => 'O campo senha deve ter no mínimo 8 caracteres.',
-            'password.confirmed' => 'A confirmação da senha não corresponde.',
+            'username.required' => 'O usuário é obrigatório.',
+            'username.min' => 'O usuário deve ter no mínimo :min caracteres.',
+            'username.max' => 'O usuário deve ter no máximo :max caracteres.',
+            'username.unique' => 'O usuário informado já está em uso.',
+            'email.required' => 'O e-mail é obrigatório.',
+            'email.email' => 'O e-mail deve ser um endereço de e-mail válido.',
+            'email.unique' => 'O e-mail informado já está em uso.',
+            'password.required' => 'A senha é obrigatória.',
+            'password.min' => 'A senha deve ter no mínimo :min caracteres.',
+            'password.max' => 'A senha deve ter no máximo :max caracteres.',
+            'password.regex' => 'A senha deve conter pelo menos 8 caracteres, incluindo uma letra maiúscula, uma letra minúscula, um caractere especial e um número.',
+            'password_confirmation.required' => 'O campo confirmação de senha é obrigatório.',
+            'password_confirmation.same' => 'As senhas digitadas não coincidem.',
         ]);
 
-        echo 'Registrar novo usuário com sucesso!';
+        // vamos criar um novo usuario definido um token de verificação de email
+        $user = new User();
+        $user->username = $request->input('username');
+        $user->email = $request->input('email');
+        $user->password = bcrypt($request->input('password'));
+        $user->token = Str::random(64); // token de verificação
+        $user->active = true; // ativar o usuario por padrão
+
+        dd($user);
     }
 
 }
