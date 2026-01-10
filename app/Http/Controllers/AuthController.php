@@ -179,7 +179,41 @@ class AuthController extends Controller
     public function change_password(Request $request)
     {
         // lógica para atualizar o perfil do usuário
-        echo 'Alterar senha do usuário';
+        // form de validação
+        $request->validate([
+            'current_password' => 'required',
+            'new_password' => 'required|min:8|max:32|regex:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).+$/|different:current_password',
+            'new_password_confirmation' => 'required|same:new_password',
+        ],
+        [
+            'current_password.required' => 'A senha atual é obrigatória.',
+            'new_password.required' => 'A nova senha é obrigatória.',
+            'new_password.min' => 'A nova senha deve ter no mínimo :min caracteres.',
+            'new_password.max' => 'A nova senha deve ter no máximo :max caracteres.',
+            'new_password.regex' => 'A nova senha deve conter pelo menos 8 caracteres, incluindo uma letra maiúscula, uma letra minúscula, um caractere especial e um número.',
+            'new_password.different' => 'A nova senha deve ser diferente da senha atual.',
+            'new_password_confirmation.required' => 'O campo confirmação de nova senha é obrigatório.',
+            'new_password_confirmation.same' => 'As novas senhas digitadas não coincidem.',
+        ]);
+
+        // verificar se a senha atual está correta
+        if (!password_verify($request->current_password , Auth::user()->password)) {
+            return back()
+                ->with('server_error', 'A senha atual está incorreta. Por favor, tente novamente.');
+        }
+
+        // atualizar a senha na base de dados
+        $user = Auth::user();
+        $user->password = bcrypt($request->new_password);
+        $user->save();
+
+        //atualizar a sessão do usuário
+        Auth::user()->password = $request->new_password;
+
+        // apresentar uma mensagem de sucesso
+        return redirect()->route('profile')
+            ->with('success', 'Senha alterada com sucesso.');
+
     }
 
 }

@@ -8,7 +8,7 @@
         <div class="col p-3 text-end align-content-center">
             <div class="dropdown">
                 <a href="#" class="btn btn-primary dropdown-toggle px-5" role="button" id="dropdownMenuLink" data-bs-toggle="dropdown" aria-expanded="false">
-                    <i class="fas fa-user me-3"></i>{{ Auth::user()->name }}
+                    <i class="fas fa-user me-3"></i>{{ Auth::user()->username }}
                 </a>
                 <ul class="dropdown-menu p-2" aria-labelledby="dropdownMenuLink">
                     <li><a class="dropdown-item" href="{{ route('profile') }}">Profile</a></li>
