@@ -29,7 +29,7 @@
                         <div class="row mt-4">
                             <div class="col">
                                 <div class="mb-3">
-                                    <a href="#" class="text-body-tertiary">Não tenho conta de usuário</a>
+                                    <a href="{{ route('register') }}" class="text-body-tertiary">Não tenho conta de usuário</a>
                                 </div>
                                 <div>
                                     <a href="#" class="text-body-tertiary">Esqueci a minha senha</a>
