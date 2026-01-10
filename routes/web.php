@@ -23,5 +23,13 @@ Route::middleware('guest')->group(function () {
 // usuário autenticado
 Route::middleware('auth')->group(function () {
     Route::get('/home', [MainController::class, 'home'])->name('home');
+
+
+    // profile - change password
+    Route::get('/profile', [AuthController::class, 'profile'])->name('profile');
+    Route::post('/profile', [AuthController::class, 'change_password'])->name('change_password');
+
+    // logout
     Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
+
 });
