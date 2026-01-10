@@ -1,28 +1,18 @@
 <?php
 
+use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\DB;
 
-Route::get('/', function () {
-    echo 'Olá, Mundo!';
-});
-
-Route::view('/teste', 'teste')->middleware('auth');
-
-Route::get('/login', function () {
-    echo 'Página de Login';
-})->name('login');
-
-
-// definindo um grupo de rotas com middleware
-// onde posso colocar várias rotas que usarão o mesmo middleware
+// usuário não autenticado
 Route::middleware('guest')->group(function () {
-    Route::get('/register', function () {
-        echo 'Página de Registro';
-    })->name('register');
+    Route::get('/login', [AuthController::class, 'login'])->name('login');
+    Route::post('/login', [AuthController::class, 'authenticate'])->name('authenticate');
 });
 
-// outra forma de definir rota com middleware
-Route::get('/register', function () {
-    echo 'Página de Registro';
-})->name('register')->middleware('guest');
+
+// usuário autenticado
+Route::middleware('auth')->group(function () {
+    Route::get('/', function () {
+        echo 'Dashboard - Usuário autenticado';
+    })->name('index');
+});
