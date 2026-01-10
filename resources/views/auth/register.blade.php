@@ -11,7 +11,7 @@
 
                         <div class="mb-3">
                             <label for="username" class="form-label">Usuário</label>
-                            <input type="text" class="form-control" id="username" name="username">
+                            <input type="text" class="form-control" id="username" name="username" value="{{ old('username') }}">
                             @error('username')
                                 <div class="text-danger">{{ $message }}</div>
                             @enderror
@@ -19,7 +19,7 @@
 
                         <div class="mb-3">
                             <label for="email" class="form-label">Email</label>
-                            <input type="email" class="form-control" id="email" name="email">
+                            <input type="email" class="form-control" id="email" name="email" value="{{ old('email') }}">
                             @error('email')
                                 <div class="text-danger">{{ $message }}</div>
                             @enderror
@@ -27,7 +27,7 @@
 
                         <div class="mb-3">
                             <label for="password" class="form-label">Senha</label>
-                            <input type="password" class="form-control" id="password" name="password">
+                            <input type="password" class="form-control" id="password" name="password" value="{{ old('password') }}">
                             @error('password')
                                 <div class="text-danger">{{ $message }}</div>
                             @enderror

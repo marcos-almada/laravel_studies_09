@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\NewUserConfirmation;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 
 class AuthController extends Controller
@@ -120,9 +122,35 @@ class AuthController extends Controller
         $user->email = $request->input('email');
         $user->password = bcrypt($request->input('password'));
         $user->token = Str::random(64); // token de verificação
-        $user->active = true; // ativar o usuario por padrão
 
-        dd($user);
+        // gerar link
+        $confirmation_link = route('new_user_confirmation', ['token' => $user->token]);
+
+        // enviar email de confirmação
+        $result = Mail::to($user->email)
+            ->send(new NewUserConfirmation(
+                username: $user->username,
+                confirmation_link: $confirmation_link
+            ));
+
+        // verificar se houve falha no envio
+        if (!$result) {
+            return back()->withInput()
+                ->with('server_error', 'Erro no servidor ao enviar o e-mail de confirmação. Por favor, tente novamente mais tarde.');
+        }
+
+
+        // guardar o user no banco
+
+        $user->save();
+
+        // apresentar view de sucesso
+        return view('auth.email_sent', ['email' => $user->email]);
+    }
+
+    public function new_user_confirmation($token)
+    {
+        echo "Confirmação de novo usuário com token: " . $token;
     }
 
 }

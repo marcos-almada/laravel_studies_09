@@ -13,6 +13,9 @@ Route::middleware('guest')->group(function () {
     // rota de registro
     Route::get('/register', [AuthController::class, 'register'])->name('register');
     Route::post('/register', [AuthController::class, 'store_user'])->name('store_user');
+
+    // rota de confirmação de e-mail
+    Route::get('/new_user_confirmation/{token}', [AuthController::class, 'new_user_confirmation'])->name('new_user_confirmation');
 });
 
 
