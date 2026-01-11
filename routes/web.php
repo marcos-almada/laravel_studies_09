@@ -18,9 +18,13 @@ Route::middleware('guest')->group(function () {
     // rota de confirmação de e-mail
     Route::get('/new_user_confirmation/{token}', [AuthController::class, 'new_user_confirmation'])->name('new_user_confirmation');
 
-    // rota de reset de senha
+    // rota de forgot password(esqueci minha senha)
     Route::get('/forgot_password', [AuthController::class, 'forgot_password'])->name('forgot_password');
     Route::post('/forgot_password', [AuthController::class, 'send_reset_password_link'])->name('send_reset_password_link');
+
+    // rota de reseet password (resetar senha)
+    Route::get('/reset_password/{token}', [AuthController::class, 'reset_password'])->name('reset_password');
+    Route::post('/reset_password', [AuthController::class, 'reset_password_update'])->name('reset_password_update');
 
 
 });

@@ -32,9 +32,9 @@
 
                     </form>
 
-                    @if (session('server_message'))
-                        <div class="alert alert-secondary mt-4 text-center">
-                            {{ session('server_message') }}
+                    @if (session('server_message') || session('server_error'))
+                        <div class="alert {{ session('server_message') ? 'alert-secondary' : 'alert-danger' }} mt-4 text-center">
+                            {{ session('server_message') ?? session('server_error') }}
                             <div class="text-center mt-3">
                                 <a href="{{ route('login') }}" class="btn btn-primary px-5 text-decoration-none">Voltar ao login</a>
                             </div>

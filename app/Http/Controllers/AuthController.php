@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Mail\NewUserConfirmation;
+use App\Mail\ResetPassword;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
@@ -241,6 +242,24 @@ class AuthController extends Controller
             return back()
                 ->with('server_message', $generec_message);
         }
+
+        // criar o link com o token para envio por email
+        $user->token = Str::random(64);
+
+        $token_link = route('reset_password', ['token' => $user->token]);
+
+        // enviar o email com o link de redefinição de senha
+        $result = Mail::to($user->email)->send(new ResetPassword($user->username, $token_link));
+
+        // verificar se houve falha no envio
+        if (!$result) {
+            return back()
+                ->with('server_error', 'Erro ao enviar o e-mail de redefinição de senha. Por favor, tente novamente mais tarde.');
+        }
+
+        // salvar o token no banco
+        $user->save();
+
 
         return back()
             ->with('server_message', $generec_message);
