@@ -268,4 +268,51 @@ class AuthController extends Controller
 
     }
 
+    public function reset_password($token): View|RedirectResponse
+    {
+        // verificar se o token é válido
+        $user = User::where('token', $token)->first();
+        if (!$user) {
+            return redirect()->route('login');
+        }
+
+        return view('auth.reset_password', ['token' => $token]);
+    }
+
+    public function reset_password_update(Request $request): RedirectResponse
+    {
+        // validação do form
+        $request->validate([
+            'token' => 'required',
+            'new_password' => 'required|min:8|max:32|regex:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).+$/',
+            'new_password_confirmation' => 'required|same:new_password',
+        ],
+        [
+            // 'token.required' => 'Token inválido.',
+            'new_password.required' => 'A nova senha é obrigatória.',
+            'new_password.min' => 'A nova senha deve ter no mínimo :min caracteres.',
+            'new_password.max' => 'A nova senha deve ter no máximo :max caracteres.',
+            'new_password.regex' => 'A nova senha deve conter pelo menos 8 caracteres, incluindo uma letra maiúscula, uma letra minúscula, um caractere especial e um número.',
+            'new_password_confirmation.required' => 'O campo confirmação de nova senha é obrigatório.',
+            'new_password_confirmation.same' => 'As novas senhas digitadas não coincidem.',
+        ]);
+
+        // verificar se o token é válido
+        $user = User::where('token', $request->token)->first();
+        if (!$user) {
+            return redirect()->route('login');
+        }
+
+        // atualizar a senha
+        $user->password = bcrypt($request->new_password);
+        $user->token = null; // limpar o token
+        $user->save();
+
+        // redirecionar para o login com mensagem de sucesso
+        return redirect()->route('login')
+            ->with('success', 'Senha redefinida com sucesso. Por favor, faça login com sua nova senha.');
+
+
+    }
+
 }

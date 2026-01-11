@@ -50,6 +50,13 @@
 
                     @endif
 
+                    @if (session('success'))
+
+                        <div class="alert alert-success text-center mt-4">
+                            {{ session('success') }}
+                        </div>
+                    @endif
+
                 </div>
             </div>
         </div>

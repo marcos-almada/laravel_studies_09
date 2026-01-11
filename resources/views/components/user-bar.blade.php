@@ -5,6 +5,8 @@
             <img src="{{ asset('assets/images/logo.png') }}" alt="Logo">
             </a>
         </div>
+        @auth
+
         <div class="col p-3 text-end align-content-center">
             <div class="dropdown">
                 <a href="#" class="btn btn-primary dropdown-toggle px-5" role="button" id="dropdownMenuLink" data-bs-toggle="dropdown" aria-expanded="false">
@@ -17,5 +19,7 @@
                 </ul>
             </div>
         </div>
+
+        @endauth
     </div>
 </div>
