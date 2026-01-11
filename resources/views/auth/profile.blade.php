@@ -53,6 +53,25 @@
                         </div>
                     @endif
 
+                    <hr>
+
+                    <div class="card borde-1 border-danger p-5 text-center">
+                        Se pretende remover a sua conta permanentemente, escreva o texto <strong>"DELETE"</strong> no campo abaixo e clique em "REMOVER CONTA".
+
+                    <form action="{{ route('delete_account')}}" method="post">
+                        @csrf
+
+                        <div class="my-3">
+                            <input type="text" class="form-control text-center" name="delete_confirmation" placeholder='Escreva "DELETE" aqui'>
+                            @error('delete_confirmation')
+                                <div class="text-danger">{{ $message }}</div>
+                            @enderror
+                        </div>
+                        <button type="submit" class="btn btn-danger px-5">REMOVER CONTA</button>
+                    </form>
+                    </div>
+
+
             </div>
         </div>
     </div>

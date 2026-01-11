@@ -57,6 +57,14 @@
                         </div>
                     @endif
 
+                    @if (session('account_deleted'))
+
+                        <div class="alert alert-success text-center mt-4">
+                            {{ session('account_deleted') }}
+                        </div>
+
+                    @endif
+
                 </div>
             </div>
         </div>

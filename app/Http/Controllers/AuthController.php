@@ -315,4 +315,34 @@ class AuthController extends Controller
 
     }
 
+    public function delete_account(Request $request): RedirectResponse
+    {
+        //Validação do form
+        $request->validate([
+            'delete_confirmation' => 'required|in:DELETE',
+        ],
+        [
+            'delete_confirmation.required' => 'Você deve escrever "DELETE" para confirmar a exclusão da conta.',
+            'delete_confirmation.in' => 'O texto digitado não corresponde a "DELETE".',
+        ]);
+
+
+        // remover a conta do usuario (hard delete e soft delete)
+        // soft delete
+        $user = Auth::user();
+        $user->delete();
+
+        // hard delete - descomentar as linhas abaixo para ativar
+        // $user = Auth::user();
+        // $user->forceDelete();
+
+
+        // logout do usuário
+        Auth::logout();
+
+        // redirecionar para a página de login com mensagem de sucesso
+        return redirect()->route('login')
+            ->with('account_deleted', 'Sua conta foi deletada com sucesso.');
+    }
+
 }
