@@ -216,4 +216,37 @@ class AuthController extends Controller
 
     }
 
+    public function forgot_password(): View
+    {
+        return view('auth.forgot_password');
+    }
+
+    public function send_reset_password_link(Request $request)
+    {
+        // validação do form
+        $request->validate([
+            'email' => 'required|email',
+        ],
+        [
+            'email.required' => 'O e-mail é obrigatório.',
+            'email.email' => 'O e-mail deve ser um endereço de e-mail válido.',
+        ]);
+
+
+        $generec_message = 'Se o e-mail informado estiver cadastrado em nossa base de dados, um link para redefinição de senha foi enviado. Por favor, verifique sua caixa de entrada.';
+
+        // verificar se o email existe
+        $user = User::where('email', $request->email)->first();
+        if (!$user) {
+            return back()
+                ->with('server_message', $generec_message);
+        }
+
+        return back()
+            ->with('server_message', $generec_message);
+
+
+
+    }
+
 }

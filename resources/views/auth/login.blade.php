@@ -32,7 +32,7 @@
                                     <a href="{{ route('register') }}" class="text-body-tertiary">Não tenho conta de usuário</a>
                                 </div>
                                 <div>
-                                    <a href="#" class="text-body-tertiary">Esqueci a minha senha</a>
+                                    <a href="{{ route('forgot_password') }}" class="text-body-tertiary">Esqueci a minha senha</a>
                                 </div>
                             </div>
                             <div class="col text-end align-self-center">
